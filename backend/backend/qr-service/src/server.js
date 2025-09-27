@@ -1,0 +1,1 @@
+// QR Service - Node.js Server for Enhanced QR Generation

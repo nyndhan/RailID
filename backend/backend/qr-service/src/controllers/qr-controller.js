@@ -1,0 +1,1 @@
+// QR generation and management controller

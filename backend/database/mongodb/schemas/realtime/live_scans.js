@@ -1,0 +1,1 @@
+// Live scan data schema

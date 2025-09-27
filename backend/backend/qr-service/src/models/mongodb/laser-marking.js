@@ -1,0 +1,1 @@
+// Laser Marking MongoDB model
