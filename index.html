@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QRTracker Railway Management Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-train"></i>
+                <span>QRTracker Railway</span>
+            </div>
+            <div class="nav-controls">
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <div class="user-profile">
+                    <i class="fas fa-user-circle"></i>
+                    <span>Admin</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-link active" data-section="dashboard">
+                <i class="fas fa-tachometer-alt"></i>
+                Dashboard
+            </a>
+            <a href="#" class="nav-link" data-section="components">
+                <i class="fas fa-cogs"></i>
+                Track Fittings
+            </a>
+            <a href="#" class="nav-link" data-section="qrcodes">
+                <i class="fas fa-qrcode"></i>
+                QR Management
+            </a>
+            <a href="#" class="nav-link" data-section="analytics">
+                <i class="fas fa-chart-line"></i>
+                AI Analytics
+            </a>
+            <a href="#" class="nav-link" data-section="integration">
+                <i class="fas fa-link"></i>
+                Integration
+            </a>
+            <a href="#" class="nav-link" data-section="maintenance">
+                <i class="fas fa-wrench"></i>
+                Maintenance
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="content-section active">
+            <div class="section-header">
+                <h1>Railway Management Dashboard</h1>
+                <p class="text-secondary">Enhanced QRTracker System Overview</p>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon primary">
+                        <i class="fas fa-cube"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="totalComponents">26.8M</h3>
+                        <p>Total Components</p>
+                        <span class="trend positive">+5.2%</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon secondary">
+                        <i class="fas fa-qrcode"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="qrGenerated">25.5M</h3>
+                        <p>QR Codes Generated</p>
+                        <span class="trend positive">+4.8%</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon success">
+                        <i class="fas fa-plus-circle"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="recentInstalls">12,847</h3>
+                        <p>Recent Installations</p>
+                        <span class="trend positive">+12.3%</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon warning">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="maintenanceDue">247</h3>
+                        <p>Maintenance Due</p>
+                        <span class="trend negative">-2.1%</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Row -->
+            <div class="charts-row">
+                <div class="chart-container">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Component Distribution</h3>
+                        </div>
+                        <div class="card-body">
+                            <div style="position: relative; height: 300px;">
+                                <canvas id="distributionChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Monthly Trends</h3>
+                        </div>
+                        <div class="card-body">
+                            <div style="position: relative; height: 300px;">
+                                <canvas id="trendsChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Railway Zones -->
+            <div class="card">
+                <div class="card-header">
+                    <h3>Railway Zones Overview</h3>
+                </div>
+                <div class="card-body">
+                    <div class="zones-grid" id="zonesGrid">
+                        <!-- Zones will be populated by JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="card">
+                <div class="card-header">
+                    <h3>Recent Activity</h3>
+                </div>
+                <div class="card-body">
+                    <div class="activity-timeline" id="activityTimeline">
+                        <!-- Activity will be populated by JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Components Section -->
+        <section id="components" class="content-section">
+            <div class="section-header">
+                <h1>Track Fittings Management</h1>
+                <p class="text-secondary">Component inventory and tracking</p>
+            </div>
+
+            <!-- Filters -->
+            <div class="filters-bar">
+                <div class="form-group">
+                    <input type="text" class="form-control" placeholder="Search components..." id="componentSearch">
+                </div>
+                <div class="form-group">
+                    <select class="form-control" id="typeFilter">
+                        <option value="">All Types</option>
+                        <option value="elasticclip">Elastic Clips</option>
+                        <option value="railpad">Rail Pads</option>
+                        <option value="liner">Liners</option>
+                        <option value="sleeper">Sleepers</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <select class="form-control" id="statusFilter">
+                        <option value="">All Status</option>
+                        <option value="manufactured">Manufactured</option>
+                        <option value="stored">Stored</option>
+                        <option value="installed">Installed</option>
+                        <option value="maintenance">Maintenance</option>
+                        <option value="retired">Retired</option>
+                    </select>
+                </div>
+                <button class="btn btn--primary">
+                    <i class="fas fa-plus"></i>
+                    Add Component
+                </button>
+            </div>
+
+            <!-- Components Table -->
+            <div class="card">
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Component ID</th>
+                                    <th>Type</th>
+                                    <th>Status</th>
+                                    <th>Zone</th>
+                                    <th>Batch</th>
+                                    <th>Vendor</th>
+                                    <th>Manufacturing Date</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="componentsTable">
+                                <!-- Components will be populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- QR Codes Section -->
+        <section id="qrcodes" class="content-section">
+            <div class="section-header">
+                <h1>QR Code Management</h1>
+                <p class="text-secondary">Generate and track QR codes</p>
+            </div>
+
+            <div class="qr-controls">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Generate QR Codes</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label class="form-label">Component Type</label>
+                                <select class="form-control">
+                                    <option>Elastic Clips</option>
+                                    <option>Rail Pads</option>
+                                    <option>Liners</option>
+                                    <option>Sleepers</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Quantity</label>
+                                <input type="number" class="form-control" value="100">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Template</label>
+                                <select class="form-control">
+                                    <option>Standard Template</option>
+                                    <option>High Durability</option>
+                                    <option>Weather Resistant</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button class="btn btn--primary">Generate QR Codes</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- QR Stats -->
+            <div class="qr-stats-grid">
+                <div class="stat-card">
+                    <h4>25.5M</h4>
+                    <p>Total Generated</p>
+                </div>
+                <div class="stat-card">
+                    <h4>98.7%</h4>
+                    <p>Success Rate</p>
+                </div>
+                <div class="stat-card">
+                    <h4>1,247</h4>
+                    <p>In Progress</p>
+                </div>
+                <div class="stat-card">
+                    <h4>24.2M</h4>
+                    <p>Laser Marked</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Analytics Section -->
+        <section id="analytics" class="content-section">
+            <div class="section-header">
+                <h1>AI Analytics Dashboard</h1>
+                <p class="text-secondary">Predictive insights and performance metrics</p>
+            </div>
+
+            <!-- AI Insights Grid -->
+            <div class="ai-insights-grid">
+                <div class="insight-card risk">
+                    <h3>127</h3>
+                    <p>High Risk Components</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 15%"></div>
+                    </div>
+                </div>
+                <div class="insight-card warning">
+                    <h3>23</h3>
+                    <p>Predicted Failures</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 8%"></div>
+                    </div>
+                </div>
+                <div class="insight-card success">
+                    <h3>89</h3>
+                    <p>Optimization Opportunities</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 72%"></div>
+                    </div>
+                </div>
+                <div class="insight-card primary">
+                    <h3>₹24.5L</h3>
+                    <p>Projected Savings</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 85%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Maintenance Recommendations -->
+            <div class="card">
+                <div class="card-header">
+                    <h3>AI Maintenance Recommendations</h3>
+                </div>
+                <div class="card-body">
+                    <div class="recommendations-list" id="recommendationsList">
+                        <!-- Recommendations will be populated by JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Integration Section -->
+        <section id="integration" class="content-section">
+            <div class="section-header">
+                <h1>Integration Status</h1>
+                <p class="text-secondary">Portal connections and data synchronization</p>
+            </div>
+
+            <!-- Integration Status Cards -->
+            <div class="integration-grid">
+                <div class="integration-card">
+                    <div class="integration-header">
+                        <h3>UDM Portal</h3>
+                        <div class="status-indicator connected"></div>
+                    </div>
+                    <p>www.ireps.gov.in</p>
+                    <div class="integration-stats">
+                        <span>Last Sync: 2 min ago</span>
+                        <span>Status: Connected</span>
+                    </div>
+                </div>
+                <div class="integration-card">
+                    <div class="integration-header">
+                        <h3>TMS Portal</h3>
+                        <div class="status-indicator connected"></div>
+                    </div>
+                    <p>www.iricen.gov.in</p>
+                    <div class="integration-stats">
+                        <span>Last Sync: 5 min ago</span>
+                        <span>Status: Connected</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sync Logs -->
+            <div class="card">
+                <div class="card-header">
+                    <h3>Synchronization Logs</h3>
+                </div>
+                <div class="card-body">
+                    <div class="logs-container" id="syncLogs">
+                        <!-- Logs will be populated by JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Maintenance Section -->
+        <section id="maintenance" class="content-section">
+            <div class="section-header">
+                <h1>Maintenance Management</h1>
+                <p class="text-secondary">Schedule and track maintenance activities</p>
+            </div>
+
+            <!-- Maintenance Overview -->
+            <div class="maintenance-overview">
+                <div class="maintenance-card">
+                    <h3>247</h3>
+                    <p>Due This Month</p>
+                    <div class="card-icon warning">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                </div>
+                <div class="maintenance-card">
+                    <h3>1,482</h3>
+                    <p>Completed This Month</p>
+                    <div class="card-icon success">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                </div>
+                <div class="maintenance-card">
+                    <h3>98.2%</h3>
+                    <p>On-Time Completion</p>
+                    <div class="card-icon primary">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Maintenance Schedule -->
+            <div class="card">
+                <div class="card-header">
+                    <h3>Upcoming Maintenance Schedule</h3>
+                </div>
+                <div class="card-body">
+                    <div class="schedule-list" id="maintenanceSchedule">
+                        <!-- Schedule will be populated by JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
